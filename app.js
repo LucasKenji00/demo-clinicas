@@ -88,7 +88,8 @@ function rellenar(plantilla, datos = {}, lengua = idioma) {
     espera: CONFIG.listaEspera.nombre,
     minutos: CONFIG.listaEspera.minutos,
     contacto: oferta.contacto,
-    mensual: euros(oferta.mensual, lengua),
+    mensualUna: euros(oferta.mensualUna, lengua),
+    mensualVarias: euros(oferta.mensualVarias, lengua),
   };
   if (datos.cita) {
     valores.dia = fecha(datos.cita.enDias, FECHA_LARGA, lengua);
@@ -485,7 +486,7 @@ function dibujarOferta() {
   $("piloto-precio").hidden = !oferta.mostrarPrecio;
   $("piloto-precio").replaceChildren(euros(oferta.precio, idiomaPanel), crear("small", "", " " + t.pilotoIva));
   const condiciones = oferta.mostrarPrecio
-    ? [t.pilotoIncluye, rellenar(t.pilotoDespues, {}, idiomaPanel)]
+    ? [t.pilotoIncluye, rellenar(t.pilotoDespues, {}, idiomaPanel), t.pilotoPermanencia]
     : [t.pilotoIncluye, t.pilotoDespuesSinPrecio, t.pilotoSinPrecio];
   $("piloto-condiciones").replaceChildren(...condiciones.map((linea) => crear("p", "", linea)));
 

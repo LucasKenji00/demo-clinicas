@@ -43,7 +43,8 @@ const CONFIG = {
   // Tela final.
   oferta: {
     precio: 490,                 // piloto (implantação + 30 dias), em euros, sem IVA
-    mensual: "149–249",          // por mês depois do piloto, em euros
+    mensualUna: 149,             // por mês depois do piloto, uma agenda, sem IVA
+    mensualVarias: 249,          // por mês depois do piloto, várias agendas, sem IVA
     mostrarPrecio: true,         // URL: &precio=no esconde | &precio=590 muda o valor
     contacto: "Lucas",
     whatsapp: "34627644096",     // com prefixo do país e sem +
