@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Demo WhatsApp</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body data-vista="chat">
+
+  <header class="barra">
+    <div id="idiomas" role="group" aria-label="Idioma">
+      <button data-idioma="es">ES</button>
+      <button data-idioma="ca">CA</button>
+      <button data-idioma="pt">PT</button>
+      <button data-idioma="en">EN</button>
+    </div>
+    <button id="reiniciar" aria-label="Reiniciar" title="Reiniciar">↻</button>
+
+    <!-- Só aparece no link enviado à clínica, em vez de "Personalizar" -->
+    <button id="ver-oferta" hidden></button>
+
+    <details id="personalizar">
+      <summary>Personalizar</summary>
+      <div class="campos">
+        <label>Clínica <input id="c-nombre" maxlength="40"></label>
+        <label>Tipo
+          <select id="c-tipo">
+            <option value="dental">Dental</option>
+            <option value="estetica">Estética</option>
+            <option value="fisio">Fisio</option>
+          </select>
+        </label>
+        <label>Teléfono <input id="c-tel" maxlength="20"></label>
+        <label>Color <input id="c-color" type="color"></label>
+        <label class="casilla"><input id="c-senal" type="checkbox"> Cobrar señal</label>
+        <label>Importe (€) <input id="c-importe" type="number" min="1"></label>
+        <label class="casilla"><input id="c-precio" type="checkbox"> Mostrar precio</label>
+        <label>Idioma del panel
+          <select id="c-panel">
+            <option value="es">Español</option>
+            <option value="ca">Català</option>
+            <option value="pt">Português</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <label class="ancho">Enlace para la clínica <input id="c-enlace" readonly></label>
+        <button id="c-copiar" class="ancho">Copiar enlace</button>
+      </div>
+    </details>
+  </header>
+
+  <!-- Só aparece no telemóvel -->
+  <nav class="pestanas">
+    <button id="ver-chat" aria-pressed="true"></button>
+    <button id="ver-panel" aria-pressed="false"></button>
+  </nav>
+
+  <main>
+    <section class="telefono" aria-label="Chat">
+      <div class="cabecera">
+        <div id="avatar"></div>
+        <div class="titulos">
+          <strong id="nombre"></strong>
+          <span id="estado"></span>
+        </div>
+      </div>
+      <div id="mensajes" role="log"></div>
+      <div id="opciones"></div>
+      <form id="formulario" autocomplete="off">
+        <input id="entrada" maxlength="40">
+        <button id="enviar">➤</button>
+      </form>
+
+      <div id="pago" hidden>
+        <h2 id="pago-titulo"></h2>
+        <p id="pago-clinica"></p>
+        <div id="pago-importe"></div>
+        <p id="pago-simulado"></p>
+        <button id="pago-boton"></button>
+        <button id="pago-volver"></button>
+      </div>
+    </section>
+
+    <section id="panel">
+      <h1 id="panel-titulo"></h1>
+      <p class="subtitulo"><span id="panel-mes"></span><span id="panel-ejemplo" class="etiqueta"></span></p>
+      <div id="contadores" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="notificacion" role="status" hidden>
+    <strong id="notificacion-titulo"></strong>
+    <span id="notificacion-detalle"></span>
+  </div>
+
+  <!-- Resumo que a clínica recebe na segunda-feira -->
+  <dialog id="resumen" aria-labelledby="resumen-titulo">
+    <p id="resumen-fecha"></p>
+    <h2 id="resumen-titulo"></h2>
+    <p class="subtitulo"><span id="resumen-periodo"></span><span id="resumen-ejemplo" class="etiqueta"></span></p>
+    <div id="resumen-cifras"></div>
+    <h3 id="resumen-detalle"></h3>
+    <ul id="resumen-lineas"></ul>
+    <div class="acciones">
+      <button id="resumen-oferta" class="principal"></button>
+      <button id="resumen-cerrar"></button>
+    </div>
+  </dialog>
+
+  <!-- Tela final -->
+  <dialog id="oferta" aria-labelledby="oferta-titulo">
+    <h2 id="oferta-titulo"></h2>
+    <p id="oferta-plazo"></p>
+    <ol id="oferta-pasos"></ol>
+    <div class="oferta-abajo">
+      <div>
+        <h3 id="oferta-incluye-titulo"></h3>
+        <ul id="oferta-incluye"></ul>
+      </div>
+      <div class="piloto">
+        <h3 id="piloto-titulo"></h3>
+        <div id="piloto-precio"></div>
+        <div id="piloto-condiciones"></div>
+        <a id="contacto" class="principal" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+    <div class="acciones">
+      <button id="oferta-cerrar"></button>
+      <button id="oferta-reiniciar"></button>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="textos.js"></script>
+  <script src="flujos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
